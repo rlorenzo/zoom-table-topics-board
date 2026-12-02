@@ -38,7 +38,7 @@ assets (HTML/CSS/JS).
     ```
 
     On the Python side this runs `ruff` (linting/formatting), `bandit` and
-    `gitleaks` (security), `lizard` (complexity), `mypy` (strict types),
+    `gitleaks` (security), `lizard` (complexity), `ty` (types),
     `pylint` (duplicate code), `pytest`, and `pymarkdown`. On the web side it
     runs `vp lint`/`vp fmt` (Oxlint and Oxfmt for JS/CSS), `html-validate` (HTML structure and
     accessibility), `vp test` (front-end tests), and `fallow` (dead code). See

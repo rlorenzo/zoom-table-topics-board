@@ -21,7 +21,7 @@ dev = [
     "pytest>=8.0",
     "pytest-cov>=5.0",
     "pylint>=3.0",
-    "mypy>=1.8",
+    "ty>=1.0.0",
     "pip-audit>=2.7",
 ]
 
@@ -56,16 +56,17 @@ exclude_dirs = [".venv", ".git", "tests"]
 # tests/ excluded: `assert` (B101) is required by pytest; urlopen against the
 # local test server (B310) is safe in test context.
 
-[tool.mypy]
-python_version = "3.14"
-files = ["board.py"]
-strict = true
+[tool.ty.environment]
+python-version = "3.14"
+
+[tool.ty.src]
+include = ["board.py"]
 
 # pyobjc and uiautomation ship no type stubs (and uiautomation isn't even
 # installed off-Windows), so we can't type-check across these boundaries.
-[[tool.mypy.overrides]]
-module = ["AppKit", "ApplicationServices", "uiautomation"]
-ignore_missing_imports = true
+# Treating them as Any keeps the result the same on macOS, Windows and Linux.
+[tool.ty.analysis]
+replace-imports-with-any = ["AppKit", "ApplicationServices", "uiautomation"]
 
 [tool.pylint.similarities]
 min-similarity-lines = 6

@@ -37,9 +37,9 @@ repos:
         types: [python]
         pass_filenames: true
 
-      - id: mypy
-        name: mypy (strict)
-        entry: uv run mypy
+      - id: ty
+        name: ty (type check)
+        entry: uv run ty check
         language: system
         types: [python]
         pass_filenames: false
