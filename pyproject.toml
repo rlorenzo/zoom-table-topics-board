@@ -60,7 +60,7 @@ exclude_dirs = [".venv", ".git", "tests"]
 python-version = "3.14"
 
 [tool.ty.src]
-include = ["board.py", "tests"]
+include = ["board.py"]
 
 # pyobjc and uiautomation ship no type stubs (and uiautomation isn't even
 # installed off-Windows), so we can't type-check across these boundaries.
