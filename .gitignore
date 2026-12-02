@@ -16,7 +16,6 @@ __pycache__/
 .pre-commit-cache/
 .ruff_cache/
 .pytest_cache/
-.mypy_cache/
 .fallow/
 
 # node (deps pinned in package.json + lockfile; node_modules is not committed)

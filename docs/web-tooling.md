@@ -1,6 +1,6 @@
 # Web tooling (HTML / CSS / JS)
 
-The Python side (`board.py`, `tests/`) is linted by ruff, mypy, bandit, lizard,
+The Python side (`board.py`, `tests/`) is linted by ruff, ty, bandit, lizard,
 pylint and covered by pytest. This document covers the parallel toolchain for
 the front-end.
 
