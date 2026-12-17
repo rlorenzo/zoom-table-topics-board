@@ -1,5 +1,6 @@
 import { createEngine } from "./engine.js";
 import {
+  bestSpeakerPollUrl,
   cardClass,
   chipClass,
   clearStoredTopics,
@@ -15,10 +16,12 @@ import {
   nextView,
   parsePaste,
   pickHint,
+  POLL_MAX,
   saveConceal,
   saveOnboarded,
   saveStoredTopics,
   showWelcome,
+  spokenNames,
   topicAux,
 } from "./lib.js";
 
@@ -388,6 +391,7 @@ function renderBoard(s) {
   celebrateNewlyDone(host);
 
   renderRoster(s);
+  renderBestPoll(s);
 
   // Primary CTA: toGo is exactly the pick-eligible pool (present, !answered, !excluded).
   const hasOpen = openCount > 0;
@@ -400,6 +404,14 @@ function renderBoard(s) {
   } else {
     $("pickHint").textContent = pickHint({ toGo, answered, hasOpen, sittingOut });
   }
+}
+
+// A poll needs two names, and the demo's sample people shouldn't create a real one.
+function renderBestPoll(s) {
+  const names = spokenNames(s);
+  const link = $("bestPollLink");
+  link.hidden = s.demo || names.length < 2;
+  if (!link.hidden) link.href = bestSpeakerPollUrl(names);
 }
 
 function rosterStateIcon(p) {
@@ -713,6 +725,16 @@ function renderFocus(s) {
 $("pickBtn").addEventListener("click", () => {
   if ($("pickBtn").disabled) return;
   post("/api/pick", {});
+});
+$("bestPollLink").addEventListener("click", (e) => {
+  const leftOff = spokenNames(state).slice(POLL_MAX);
+  if (
+    leftOff.length &&
+    !confirm(
+      `A poll holds ${POLL_MAX} names. This leaves off: ${leftOff.join(", ")}. Open the poll form to review it before creating?`,
+    )
+  )
+    e.preventDefault();
 });
 $("resetBtn").addEventListener("click", () => {
   if (

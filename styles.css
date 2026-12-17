@@ -293,6 +293,15 @@ h1.app-title {
   font-feature-settings: "tnum" 1;
 }
 
+/* Shown once two people have spoken; opens the poll on Show of Hands. */
+#pickGroup {
+  text-align: right;
+}
+#bestPollLink {
+  display: inline-block;
+  margin-top: 8px;
+}
+
 /* Section heads -------------------------------------------------- */
 .section-head {
   display: flex;
@@ -928,6 +937,7 @@ textarea {
   border: 1px solid var(--ink);
   background: var(--ink);
   color: var(--bg);
+  text-decoration: none;
   cursor: pointer;
   transition:
     background var(--t-fast),

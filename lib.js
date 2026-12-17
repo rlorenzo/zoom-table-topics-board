@@ -66,6 +66,66 @@ export function eligibleNames(s) {
   return s.participants.filter((p) => p.present && !p.answered && !p.excluded).map((p) => p.name);
 }
 
+// ---- best-speaker poll (Show of Hands) ---------------------------
+// Everyone who has spoken this round, including people who have since left.
+// Labels are pre-sanitized so Show of Hands' sanitizeText leaves them unchanged:
+// "<" and ">" are dropped (not whole tags, so "<Alex>" stays "Alex" instead of
+// vanishing), control characters removed, whitespace collapsed, 80-char cap. A
+// name shared by two speakers gets their topic appended, and any label that
+// still collides gets a " (2)" counter, so every speaker gets a distinct option.
+export function spokenNames(s) {
+  const spoke = s.participants.filter((p) => p.answered);
+  const clean = (t) =>
+    String(t)
+      .normalize("NFC") // "José" typed precomposed or decomposed is one name
+      // oxlint-disable-next-line no-control-regex -- mirrors Show of Hands' sanitizer
+      .replace(/[<>\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f-\u009f]/g, "")
+      .replace(/\s+/g, " ")
+      .trim();
+  // Cut on a code point boundary: a split emoji's lone high surrogate becomes
+  // U+FFFD in the URL, which could make two distinct labels identical.
+  const fit = (t, max = OPTION_MAX) =>
+    t
+      .slice(0, max)
+      .replace(/[\uD800-\uDBFF]$/, "")
+      .trim();
+  const counts = new Map();
+  for (const p of spoke) counts.set(clean(p.name), (counts.get(clean(p.name)) || 0) + 1);
+  const seen = new Set();
+  return spoke.map((p) => {
+    const name = clean(p.name) || "Speaker";
+    const t =
+      counts.get(clean(p.name)) > 1 &&
+      s.topics.find((x) => x.status === "done" && x.assignee?.id === p.id);
+    const base = fit(t ? clean(`${name} – ${t.headline}`) : name);
+    let label = base;
+    for (let n = 2; seen.has(label); n++) {
+      label = `${fit(base, OPTION_MAX - ` (${n})`.length)} (${n})`;
+    }
+    seen.add(label);
+    return label;
+  });
+}
+
+// Show of Hands' own limits (OPTIONS_MAX and OPTION_MAX in its validation.ts).
+export const POLL_MAX = 12;
+const OPTION_MAX = 80;
+
+// A link that opens Show of Hands and creates the poll there, so the host owns
+// it and can close it. Names ride in the fragment, which browsers never send to
+// the server. Results stay hidden until the host closes the poll. An overfull
+// round only prefills the form, so no poll is created with someone silently cut.
+export function bestSpeakerPollUrl(names) {
+  const params = new URLSearchParams([
+    ["q", "Who gave the best Table Topics speech?"],
+    ...names.slice(0, POLL_MAX).map((name) => ["o", name]),
+    ["results", "after_close"],
+    ["expiry", "1h"],
+  ]);
+  if (names.length <= POLL_MAX) params.append("create", "1");
+  return `https://showhands.rexlorenzo.com/#${params}`;
+}
+
 // ---- localStorage: the host's topic set (no server persistence) --
 // Exported so tests seed the same key the loader reads — a version bump here
 // can't silently leave tests writing to a dead key.
