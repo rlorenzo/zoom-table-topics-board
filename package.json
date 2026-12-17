@@ -17,7 +17,7 @@
     "format:check": "vp fmt --check"
   },
   "devDependencies": {
-    "@vitest/coverage-v8": "5.0.5",
+    "@vitest/coverage-v8": "5.1.0",
     "fallow": "3.34.1",
     "html-validate": "11.14.0",
     "jsdom": "30.0.1",
@@ -25,7 +25,7 @@
     "vite-plus": "1.5.1"
   },
   "overrides": {
-    "vite": "npm:@voidzero-dev/vite-plus-core@1.3.0"
+    "vite": "npm:@voidzero-dev/vite-plus-core@1.5.1"
   },
   "engines": {
     "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
