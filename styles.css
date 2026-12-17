@@ -1475,10 +1475,16 @@ footer .note {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+  /* Many topics outgrow the stage: scroll them, and fall back to top alignment
+     ("safe") so centring never pushes the name off the top, out of reach. */
+  justify-content: safe center;
   text-align: center;
   gap: 20px;
   min-height: 0;
+  overflow: hidden auto;
+  /* Room for card focus rings and glow, which scrolling would otherwise clip. */
+  padding: 6px;
+  margin: 0 -6px;
 }
 
 .shuffle-label {

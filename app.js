@@ -567,7 +567,11 @@ let settledId = null;
 // A hand-picked person skips the roll and lands settled immediately.
 function applyReveal(s, sel, isNew) {
   const manual = sel && sel.id === pendingManualPid;
-  if (isNew) pendingManualPid = null;
+  if (isNew) {
+    pendingManualPid = null;
+    // Re-picking after scrolling the topics: bring the name back into view.
+    document.querySelector(".stage-mid").scrollTop = 0;
+  }
   if (isNew && !manual) {
     startReveal(s, sel);
   } else if (isNew || (!revealActive && (sel ? sel.id : null) !== settledId)) {
