@@ -86,6 +86,9 @@ let seededThisLoad = false;
 // dismiss re-renders instantly; mirrored to localStorage so it sticks.
 let onboarded = loadOnboarded();
 
+// True while the host has the welcome open again via the footer button.
+let welcomeReopened = false;
+
 // Surprise mode: when on, open topics are masked on the board and in the
 // picking grid, and revealed only once picked. A host-only display preference,
 // held in memory (like onboarded) and mirrored to localStorage so it sticks.
@@ -352,10 +355,11 @@ function renderBoard(s) {
 
   // First-run welcome vs. running demo vs. normal board. The welcome only
   // shows on a cold start; the demo banner shows whenever sample data is live.
-  const welcome = showWelcome(s, onboarded);
+  const welcome = showWelcome(s, onboarded, welcomeReopened);
   $("board").classList.toggle("first-run", welcome);
   $("welcome").hidden = !welcome;
   $("demoBar").hidden = !s.demo;
+  $("welcomeBtn").hidden = s.demo;
 
   const present = s.participants.filter((p) => p.present);
   const answered = present.filter((p) => p.answered).length;
@@ -723,22 +727,39 @@ $("clearTopicsBtn").addEventListener("click", () => {
 });
 
 // ---- First-run welcome + demo mode -------------------------------
-// Mark the welcome seen so it never returns; remembered across visits.
+// Mark the welcome seen so it stays away until asked for; remembered across
+// visits.
 function markOnboarded() {
   onboarded = true;
+  welcomeReopened = false;
   saveOnboarded();
 }
 // "Try a quick demo": the server seeds the sample meeting and the snapshot it
 // broadcasts re-renders us into demo mode.
+// On a reopened welcome there may be a live board behind it, which the demo wipes.
 $("demoStartBtn").addEventListener("click", () => {
+  if (
+    (state.participants.length || state.topics.length) &&
+    !confirm(
+      "Start the demo? It clears the people and progress on this board. Your topics come back when you exit.",
+    )
+  )
+    return;
   markOnboarded();
   post("/api/demo/start");
 });
 // "Set up my own board": no server change, so re-render the cached snapshot to
 // drop the welcome and reveal the normal (empty) board.
 $("demoSkipBtn").addEventListener("click", () => {
+  const reopened = welcomeReopened;
   markOnboarded();
   renderBoard(state);
+  if (reopened) $("welcomeBtn").focus();
+});
+$("welcomeBtn").addEventListener("click", () => {
+  welcomeReopened = true;
+  renderBoard(state);
+  $("demoStartBtn").focus();
 });
 // "Exit demo": wipe the sample meeting back to a clean slate. Only sample data
 // is at stake, so no confirm — keep it one click.
