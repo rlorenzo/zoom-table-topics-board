@@ -77,6 +77,15 @@ whole setup.
    details, sized to read from across the room.
 4. **Mark it done.** When they finish, hit *Done*. The topic grays out with their
    name, and you are back on the board to pick the next person.
+5. **Vote for the best.** Once two people have spoken, *Vote for best speaker*
+   opens [Show of Hands](https://showhands.rexlorenzo.com) in a new tab and
+   creates a poll of everyone who spoke, with a QR code and a 4-letter code for
+   the room. A poll holds 12 names, so if more than 12 people spoke, the link
+   opens the Show of Hands form prefilled with the first 12 instead, and you
+   choose who goes on the ballot before creating it. Results stay hidden until
+   the poll closes, when you close it or after an hour. Speakers' names go to
+   Show of Hands, where anyone with the code or link can see the poll, names
+   included, until it is deleted 24 hours after that hour is up.
 
 State lives for the meeting only. *New round* clears assignments and starts a
 fresh round with the same topics and roster.

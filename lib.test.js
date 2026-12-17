@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it } from "vite-plus/test";
 import {
+  bestSpeakerPollUrl,
   cardClass,
   chipClass,
   clearStoredTopics,
@@ -15,12 +16,14 @@ import {
   nextView,
   parsePaste,
   pickHint,
+  POLL_MAX,
   saveConceal,
   saveOnboarded,
   saveStoredTopics,
   showWelcome,
-  TOPICS_STORAGE_KEY,
+  spokenNames,
   topicAux,
+  TOPICS_STORAGE_KEY,
 } from "./lib.js";
 
 // Imported, not re-declared: a version bump of the storage key must not leave
@@ -236,6 +239,110 @@ describe("showWelcome", () => {
   });
   it("hides when someone is already in the room", () => {
     expect(showWelcome({ ...cold, participants: [{ id: "p1" }] }, false)).toBe(false);
+  });
+});
+
+describe("best-speaker poll", () => {
+  it("lists everyone who has spoken, even if they left", () => {
+    const s = {
+      participants: [
+        { name: "Ana", answered: true, present: true },
+        { name: "Ben", answered: false, present: true },
+        { name: "Cy", answered: true, present: false },
+      ],
+    };
+    expect(spokenNames(s)).toEqual(["Ana", "Cy"]);
+  });
+  it("puts the names in the fragment only, escaped and in order", () => {
+    const url = new URL(bestSpeakerPollUrl(["Bond Wang- Speaker 2", "A&o=B #1"]));
+    expect(url.search).toBe("");
+    const params = new URLSearchParams(url.hash.slice(1));
+    expect(params.getAll("o")).toEqual(["Bond Wang- Speaker 2", "A&o=B #1"]);
+    expect(params.get("results")).toBe("after_close");
+    expect(params.get("expiry")).toBe("1h");
+    expect(params.get("create")).toBe("1");
+  });
+  it("never sends more names than a poll can hold", () => {
+    const names = Array.from({ length: POLL_MAX + 3 }, (_, i) => `P${i}`);
+    const params = new URLSearchParams(new URL(bestSpeakerPollUrl(names)).hash.slice(1));
+    expect(params.getAll("o")).toEqual(names.slice(0, POLL_MAX));
+    // Overfull: prefill only, so the host reviews who was cut before creating.
+    expect(params.get("create")).toBeNull();
+  });
+  it("keeps same-name speakers apart with their topic", () => {
+    const s = {
+      participants: [
+        { id: "m1", name: "Alex  Chen", answered: true },
+        { id: "m2", name: "Alex Chen", answered: true },
+        { id: "m3", name: "Bo", answered: true },
+      ],
+      topics: [
+        { status: "done", headline: "Pets", assignee: { id: "m1" } },
+        { status: "done", headline: "Travel", assignee: { id: "m2" } },
+        { status: "done", headline: "Food", assignee: { id: "m3" } },
+      ],
+    };
+    expect(spokenNames(s)).toEqual(["Alex Chen – Pets", "Alex Chen – Travel", "Bo"]);
+  });
+  it("treats precomposed and decomposed accents as the same name", () => {
+    const s = {
+      participants: [
+        { id: "m1", name: "Jos\u00E9", answered: true },
+        { id: "m2", name: "Jose\u0301", answered: true },
+      ],
+      topics: [
+        { status: "done", headline: "Pets", assignee: { id: "m1" } },
+        { status: "done", headline: "Travel", assignee: { id: "m2" } },
+      ],
+    };
+    const params = new URLSearchParams(new URL(bestSpeakerPollUrl(spokenNames(s))).hash.slice(1));
+    expect(params.getAll("o")).toEqual(["Jos\u00E9 – Pets", "Jos\u00E9 – Travel"]);
+  });
+  it("numbers labels that still collide after the topic is added", () => {
+    const s = {
+      participants: [
+        { id: "m1", name: "Alex Chen", answered: true },
+        { id: "m2", name: "Alex Chen", answered: true },
+      ],
+      topics: [
+        { status: "done", headline: "Pets", assignee: { id: "m1" } },
+        { status: "done", headline: "Pets", assignee: { id: "m2" } },
+      ],
+    };
+    expect(spokenNames(s)).toEqual(["Alex Chen – Pets", "Alex Chen – Pets (2)"]);
+  });
+  it("keeps labels intact and distinct through Show of Hands' sanitizer", () => {
+    const long = "x".repeat(90);
+    const s = {
+      participants: [
+        { name: "<Alex>", answered: true },
+        { name: "<>", answered: true },
+        { name: long, answered: true },
+        { name: `${long}y`, answered: true },
+      ],
+      topics: [],
+    };
+    const labels = spokenNames(s);
+    expect(labels.slice(0, 2)).toEqual(["Alex", "Speaker"]);
+    expect(labels[2]).toBe("x".repeat(80));
+    expect(labels[3]).toBe(`${"x".repeat(76)} (2)`);
+  });
+  it("never splits an emoji, so labels stay distinct after URL encoding", () => {
+    const head = "h".repeat(72); // "Alex – " + head = 79 units; emoji straddles 80
+    const s = {
+      participants: [
+        { id: "m1", name: "Alex", answered: true },
+        { id: "m2", name: "Alex", answered: true },
+      ],
+      topics: [
+        { status: "done", headline: `${head}😀`, assignee: { id: "m1" } },
+        { status: "done", headline: `${head}🦊`, assignee: { id: "m2" } },
+      ],
+    };
+    const params = new URLSearchParams(new URL(bestSpeakerPollUrl(spokenNames(s))).hash.slice(1));
+    const opts = params.getAll("o");
+    expect(new Set(opts).size).toBe(2);
+    expect(opts.join("")).not.toContain("\uFFFD");
   });
 });
 
