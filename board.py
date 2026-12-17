@@ -259,6 +259,11 @@ SKIP_CELL_IDS = frozenset(
 # (e.g. "Joined (N)", "Who can see your messages") as participant names.
 CHAT_HINT_RE = re.compile(r"\bchat\b", re.IGNORECASE)
 
+# Zoom's Calendar tab embeds web pages ("Zoom Calendar Event Detail") whose
+# event card has its own "Participants" section listing invitees, so it passes
+# for the meeting panel even when no meeting is running.
+CALENDAR_HINT_RE = re.compile(r"\bzoom calendar\b", re.IGNORECASE)
+
 
 def _attr(el: Any, name: str) -> Any:
     err, val = AXUIElementCopyAttributeValue(el, name, None)
@@ -319,6 +324,9 @@ def _ax_children(el: Any) -> Iterable[Any]:
 def _collect_anchors(el: Any, pat: re.Pattern[str], found: list[Any]) -> None:
     def visit(node: Any) -> bool:
         hay = " ".join(str(_attr(node, a) or "") for a in AX_HAY_ATTRS)
+        # Web areas only: a meeting window may be titled "Zoom Calendar ...".
+        if CALENDAR_HINT_RE.search(hay) and _attr(node, "AXRole") == "AXWebArea":
+            return True
         if pat.search(hay) and not CHAT_HINT_RE.search(hay):
             found.append(node)
             return True
