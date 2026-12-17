@@ -170,7 +170,7 @@ components:
 
 ## Overview
 
-**Creative North Star: "Center Stage"**
+The creative north star is **"Center Stage."**
 
 This is a tool with two temperaments, and the whole system lives in the gap
 between them. The host's board is the calm preparation at the lectern: a pale,
@@ -237,7 +237,7 @@ but each color has exactly one job.
 - **Stage Card** (`#0c2c3d`) / **Stage Card 2** (`#123a4e`) / **Stage Line** (`#1e4a60`): Topic cards, their hover and highlighted fill, and their borders on the dark stage.
 - **Stage Ink** (`#f4fafc`) / **Stage Soft** (`#bcd2dc`) / **Stage Muted** (`#88a3b0`): The text ramp on the dark stage.
 
-### Named Rules
+### Color Rules
 
 **The One Light Rule.** Happy Yellow is the spotlight and nothing else. It belongs to the dark stage and to the brief moment a topic is finished. It may fill exactly one control, "Surprise me", and only on the dark stage; on the light board it never becomes a button, a resting card fill, or a body color. Its scarcity is what makes the reveal feel like a reveal.
 
@@ -271,7 +271,7 @@ Pro** (body); use them in place of the licensed originals.
 - **Status** (Source Sans 3 700, `0.66rem`, `0.06em`, uppercase): Status pills and the sitting-out tag. Always paired with an icon or a state change.
 - **Mono** (system monospace, `0.75rem`): The paste-format sample in the topic editor.
 
-### Named Rules
+### Type Rules
 
 **The Display-Is-For-The-Room Rule.** Montserrat at display weight is reserved for the name, the prompt, the wordmark, and a screen's single heading (welcome, empty state, dialog). Everything operational is Source Sans 3.
 
@@ -308,7 +308,7 @@ hover-glow do the lifting.
 - **CTA** (`box-shadow: 0 6px 20px -8px rgba(0,65,101,.45)`): The primary "Pick" button, so the main action sits slightly proud.
 - **Spotlight glow** (`text-shadow: 0 0 52px rgba(242,223,116,.38)` / radial Happy-Yellow bloom): The stage's only "elevation," carried by light.
 
-### Named Rules
+### Elevation Rules
 
 **The Flat-By-Default Rule.** Surfaces rest flat. A shadow means "this is interactive, this just changed, or this is floating above the board" (hover, the Pick button, the dialog). If a shadow isn't earning a state, delete it.
 
@@ -392,7 +392,7 @@ avatar, so the spotlight follows the speaker into their moment.
 
 ## Do's and Don'ts
 
-### Do:
+### Do
 
 - **Do** use the literal Toastmasters hex values: Loyal Blue `#004165`, Happy Yellow `#f2df74`, True Maroon `#772432`, Cool Gray `#a9b2b1`.
 - **Do** keep Happy Yellow for the stage, the finish moment, and the one "Surprise me" button; let Loyal Blue carry actions and structure.
@@ -403,7 +403,7 @@ avatar, so the spotlight follows the speaker into their moment.
 - **Do** keep the whole name on screen at every window size, with the topics scrolling beneath it.
 - **Do** leave a clean header slot where the official Toastmasters logo could be placed for official club use.
 
-### Don't:
+### Don't
 
 - **Don't** recreate, redraw, or customize the Toastmasters globe logo, and don't invent a club logo or tagline. The Brand Manual prohibits it; the current header uses a generic microphone mark, not the logo.
 - **Don't** put a patterned or colored glow behind the official logo if one is ever added (a manual prohibition); the yellow bloom belongs behind the speaker's name, not behind a logo.
