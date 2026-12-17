@@ -5,6 +5,7 @@ project, so the cases mirror that project's `test_name_filtering.py`.
 """
 
 import argparse
+import re
 
 import pytest
 
@@ -442,6 +443,29 @@ class TestNoAnchorMeansNoParticipants:
         people = board._read_zoom_participants_ax(args, exclude_re)
         assert harvested == ["panel"]  # the anchor, never the app root
         assert [p["name"] for p in people] == ["Alice"]
+
+    def test_ax_anchors_skip_calendar_event_card(self, monkeypatch):
+        monkeypatch.setattr(board, "_attr", lambda el, name: el.get(name))
+        card = {"AXRole": "AXGroup", "AXDescription": "Participants"}
+        calendar = {
+            "AXRole": "AXWebArea",
+            "AXDescription": "Zoom Calendar Event Detail",
+            "AXChildren": [card],
+        }
+        panel = {"AXRole": "AXGroup", "AXDescription": "Participants panel"}
+        # A meeting whose own title mentions the calendar must still be read.
+        meeting = {
+            "AXRole": "AXWindow",
+            "AXTitle": "Zoom Calendar training",
+            "AXChildren": [panel],
+        }
+        found: list[object] = []
+        board._collect_anchors(
+            {"AXRole": "AXApplication", "AXChildren": [calendar, meeting]},
+            re.compile("participant", re.IGNORECASE),
+            found,
+        )
+        assert found == [panel]
 
     def test_uia_reader_reports_none_without_an_anchor(
         self, monkeypatch, args, exclude_re
