@@ -1,0 +1,41 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "montserrat",
+        "createdAt": "2026-12-17T04:20:11.576Z",
+        "reason": "DESIGN.md: Toastmasters brand manual names Montserrat as the Gotham stand-in"
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-17T04:20:11.599Z",
+        "reason": "DESIGN.md Elevation & Depth: spotlight glow is the stage's only elevation; the blue shadows are the documented CTA tint"
+      },
+      {
+        "rule": "pulsing-dot",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-17T04:20:11.618Z",
+        "reason": "app.js setLive: dot reports the real event-stream connection and stops pulsing when stale"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-17T04:20:11.638Z",
+        "reason": "styles.css .welcome-card: false positive, horizontal padding is clamp(24px, 5vw, 48px)"
+      }
+    ]
+  }
+}

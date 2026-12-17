@@ -229,6 +229,11 @@ describe("showWelcome", () => {
   it("hides when topics already exist", () => {
     expect(showWelcome({ ...cold, topics: [{ id: "t1" }] }, false)).toBe(false);
   });
+  it("reopens on request, even onboarded with a board in progress", () => {
+    const busy = { demo: false, topics: [{ id: "t1" }], participants: [{ id: "p1" }] };
+    expect(showWelcome(busy, true, true)).toBe(true);
+    expect(showWelcome({ ...busy, demo: true }, true, true)).toBe(false);
+  });
   it("hides when someone is already in the room", () => {
     expect(showWelcome({ ...cold, participants: [{ id: "p1" }] }, false)).toBe(false);
   });

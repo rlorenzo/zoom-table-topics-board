@@ -128,9 +128,11 @@ export function saveOnboarded() {
 
 // Whether to show the first-run welcome: only on a genuinely cold start (no
 // topics and no one in the room), when the host hasn't onboarded yet and a
-// demo isn't already running.
-export function showWelcome(s, onboarded) {
-  return !onboarded && !s.demo && s.topics.length === 0 && s.participants.length === 0;
+// demo isn't already running. `reopened` is the host asking for it back from
+// the footer, which works on any board.
+export function showWelcome(s, onboarded, reopened = false) {
+  if (s.demo) return false;
+  return reopened || (!onboarded && s.topics.length === 0 && s.participants.length === 0);
 }
 
 // ---- localStorage: surprise mode (hide topics until picked) ------

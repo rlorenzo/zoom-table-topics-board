@@ -1,15 +1,5 @@
 # Product
 
-## Register
-
-product
-
-> Operationally this is a product (a live control tool with forms, state, and
-> real-time updates), so product rigor applies to the working surfaces. But the
-> guiding emphasis is **"lean into the show"**: the pick reveal and the
-> full-screen focus view are projected to a whole room and should be treated
-> with brand-level expressiveness. See Design Principle 1.
-
 ## Users
 
 **Primary — the host / facilitator.** Someone running Table Topics live in a
@@ -28,9 +18,10 @@ the reason it exists.
 
 **The job to be done:**
 
-- *Host:* roll a random participant who hasn't gone yet (the host is excluded),
-  hand them a prompt, show it big to the room, mark them done, repeat — keeping
-  the activity moving and fair so everyone speaks once.
+- *Host:* roll a random participant who hasn't gone yet (the host is included;
+  anyone can be set to sit out), hand them a prompt, show it big to the room,
+  mark them done, repeat — keeping the activity moving and fair so everyone
+  speaks once.
 - *Room:* instantly see who's up and what they've been asked, readable from the
   back row.
 
@@ -64,9 +55,8 @@ without being childish.
   everything, no game-show kitsch. It has to stay credible in a real meeting.
 - **Not a dark "hacker" terminal.** No neon-on-black, no monospace-everything,
   no developer-tool vibe.
-- **Not the current warm cream + terracotta "paper" look.** A stated redesign
-  goal is a fresh, distinct identity — move clearly and obviously off the
-  generic warm-neutral default it has today.
+- **Not the old warm cream + terracotta "paper" look.** The Toastmasters-brand
+  redesign replaced it; don't drift back toward a generic warm-neutral default.
 - **Not generic SaaS/admin sameness.** Avoid the cool-gray-cards-plus-safe-blue
   dashboard default; the identity should be deliberate and recognizable.
 
